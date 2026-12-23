@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Pulse measurement runs entirely in the browser: pure signal maths in `src/lib/rppg.ts` and pulse-to-condition rules in `src/lib/pulse-state.ts` (both unit-tested in `src/test/`), camera and face tracking in `src/components/PulseScanner.tsx`. Why: camera video must never leave the device, and the maths stays testable without a camera.

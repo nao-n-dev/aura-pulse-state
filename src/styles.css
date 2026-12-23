@@ -72,78 +72,61 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-hud: var(--hud);
+  --color-pulse: var(--pulse);
+  --color-lock: var(--lock);
+  --color-warn: var(--warn);
+  --font-display: "Orbitron", "Zen Kaku Gothic New", sans-serif;
+  --font-mono: "Share Tech Mono", ui-monospace, monospace;
+  --font-sans: "Zen Kaku Gothic New", system-ui, sans-serif;
+  --animate-beat: beat 1s ease-in-out infinite;
+  --animate-blink: blink 1.2s steps(2, start) infinite;
+  --animate-sweep: sweep 3.2s linear infinite;
 }
 
+/* Single dark "bio-scanner HUD" theme: near-black navy, cyan instruments,
+   a red pulse colour and a green lock colour. */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: var(--card);
-  --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
-}
-
-.dark {
   color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
+  --radius: 0.25rem;
+  --background: oklch(0.11 0.025 245);
+  --foreground: oklch(0.93 0.03 200);
+  --card: oklch(0.15 0.03 240);
+  --card-foreground: oklch(0.93 0.03 200);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --primary: oklch(0.84 0.15 195);
+  --primary-foreground: oklch(0.13 0.03 240);
+  --secondary: oklch(0.21 0.04 235);
+  --secondary-foreground: oklch(0.93 0.03 200);
+  --muted: oklch(0.21 0.04 235);
+  --muted-foreground: oklch(0.7 0.05 215);
+  --accent: oklch(0.26 0.06 215);
+  --accent-foreground: oklch(0.93 0.03 200);
+  --destructive: oklch(0.66 0.23 20);
+  --destructive-foreground: oklch(0.98 0.01 20);
+  --border: oklch(0.84 0.15 195 / 24%);
+  --input: oklch(0.84 0.15 195 / 30%);
+  --ring: oklch(0.84 0.15 195);
+  --chart-1: oklch(0.84 0.15 195);
+  --chart-2: oklch(0.86 0.2 150);
+  --chart-3: oklch(0.83 0.17 80);
+  --chart-4: oklch(0.7 0.24 15);
+  --chart-5: oklch(0.7 0.18 290);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+
+  --hud: oklch(0.84 0.15 195);
+  --pulse: oklch(0.7 0.24 15);
+  --lock: oklch(0.86 0.2 150);
+  --warn: oklch(0.83 0.17 80);
+  --glow-hud: 0 0 24px color-mix(in oklab, var(--hud) 35%, transparent);
 }
 
 @layer base {
@@ -154,5 +137,78 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    background-image:
+      radial-gradient(ellipse at 50% -10%, color-mix(in oklab, var(--hud) 14%, transparent), transparent 60%),
+      linear-gradient(color-mix(in oklab, var(--hud) 5%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in oklab, var(--hud) 5%, transparent) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      32px 32px,
+      32px 32px;
+    background-attachment: fixed;
+  }
+}
+
+/* Instrument panel with cut corners. */
+@utility hud-panel {
+  position: relative;
+  background: color-mix(in oklab, var(--card) 82%, transparent);
+  border: 1px solid var(--border);
+  clip-path: polygon(
+    0 12px,
+    12px 0,
+    100% 0,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    0 100%
+  );
+  backdrop-filter: blur(6px);
+}
+
+@utility text-glow {
+  text-shadow: 0 0 14px color-mix(in oklab, currentColor 60%, transparent);
+}
+
+@utility box-glow {
+  box-shadow: var(--glow-hud);
+}
+
+@utility hud-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+@keyframes beat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  12% {
+    transform: scale(1.28);
+  }
+  28% {
+    transform: scale(0.96);
+  }
+  40% {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+@keyframes sweep {
+  from {
+    transform: translateY(-10%);
+  }
+  to {
+    transform: translateY(1100%);
   }
 }
