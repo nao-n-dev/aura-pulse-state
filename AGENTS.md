@@ -32,3 +32,4 @@ use the editor.
 ## Project rules
 
 - Pulse measurement runs entirely in the browser: pure signal maths in `src/lib/rppg.ts` and pulse-to-condition rules in `src/lib/pulse-state.ts` (both unit-tested in `src/test/`), camera and face tracking in `src/components/PulseScanner.tsx`. Why: camera video must never leave the device, and the maths stays testable without a camera.
+- React Bits effects are vendored into `src/components/reactbits/` and take colours as design tokens (`var(--hud)`), resolved through `resolve-color.ts`. Why: their canvas/WebGL code cannot read CSS variables, and colours must stay in `src/styles.css`.
