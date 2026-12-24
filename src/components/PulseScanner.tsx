@@ -5,6 +5,16 @@ import { Button } from "@/components/ui/button";
 import { estimatePulse, median, type ColorSample } from "@/lib/rppg";
 import { classifyPulse, pulseTrend, type PulseTone, type PulseTrend } from "@/lib/pulse-state";
 import { cn } from "@/lib/utils";
+import CountUp from "@/components/reactbits/CountUp";
+import DecryptedText from "@/components/reactbits/DecryptedText";
+import SpotlightCard from "@/components/reactbits/SpotlightCard";
+import StarBorder from "@/components/reactbits/StarBorder";
+
+const KANA = "アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789";
+
+function Label({ text }: { text: string }) {
+  return <DecryptedText text={text} animateOn="view" sequential speed={40} />;
+}
 
 const WASM_URL = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.5.0/wasm";
 const MODEL_URL =
@@ -591,9 +601,24 @@ export function PulseScanner() {
   const marker = reading.bpm !== null ? Math.min(100, Math.max(0, ((reading.bpm - 40) / 120) * 100)) : null;
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+    <div className="grid gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
       {/* Scanner viewport */}
-      <section className="hud-panel flex p-2 sm:p-3" aria-label="フェイススキャナー">
+      <section className="hud-panel flex overflow-hidden p-2.5 sm:p-4" aria-label="フェイススキャナー">
+        <StarBorder
+          as="div"
+          color={phase === "locked" ? "var(--lock)" : phase === "error" ? "var(--pulse)" : "var(--hud)"}
+          trailColor="var(--gold)"
+          backgroundColor="transparent"
+          radius={0}
+          thickness={2}
+          duration={running ? 5 : 9}
+          stars={2}
+          trailLength={0.45}
+          glow={0.8}
+          hover="none"
+          clickPulse={false}
+          className="flex w-full items-stretch gap-0 p-0.5 font-normal"
+        >
         <div className="relative aspect-[3/4] w-full overflow-hidden bg-background sm:aspect-[4/3] lg:aspect-auto lg:min-h-[560px]">
           <video
             ref={videoRef}
@@ -627,7 +652,9 @@ export function PulseScanner() {
                   <span className={cn("size-2 bg-current", running && phase !== "locked" && "animate-blink")} />
                   {PHASE_LABEL[phase]}
                 </div>
-                <div className="mt-1 text-muted-foreground">BIO-SCAN UNIT 07</div>
+                <div className="mt-1 text-gold/80">
+                  <Label text="BIO-SCAN UNIT 07" />
+                </div>
               </div>
               <div className="text-right text-muted-foreground">
                 <div>{running ? `${reading.fps} FPS` : "-- FPS"}</div>
@@ -676,10 +703,25 @@ export function PulseScanner() {
                 </p>
               )}
               {phase !== "booting" && (
-                <Button size="lg" onClick={start} className="box-glow font-display tracking-[0.2em]">
+                <StarBorder
+                  onClick={start}
+                  color="var(--hud)"
+                  trailColor="var(--gold)"
+                  backgroundColor="color-mix(in oklab, var(--card) 85%, transparent)"
+                  textColor="var(--hud)"
+                  borderColor="color-mix(in oklab, var(--hud) 35%, transparent)"
+                  radius={4}
+                  thickness={1.5}
+                  duration={3.2}
+                  stars={2}
+                  glow={1}
+                  sparkle
+                  hover="brighten"
+                  className="box-glow px-9 py-4 font-display text-sm font-bold tracking-[0.28em] focus-visible:outline-ring [&_svg]:size-4"
+                >
                   <Camera aria-hidden />
                   {phase === "error" ? "もう一度試す" : "スキャン開始"}
-                </Button>
+                </StarBorder>
               )}
               {phase === "idle" && (
                 <p className="max-w-xs text-xs leading-relaxed text-muted-foreground">
@@ -690,13 +732,24 @@ export function PulseScanner() {
           )}
 
         </div>
+        </StarBorder>
       </section>
 
       {/* Readouts */}
-      <div className="flex min-w-0 flex-col gap-4">
-        <section className="hud-panel p-5" aria-label="脈拍">
+      <div className="flex min-w-0 flex-col gap-5">
+        <SpotlightCard
+          role="region"
+          aria-label="脈拍"
+          spotlightColor="var(--hud)"
+          intensity={0.12}
+          spotlightSize={280}
+          borderGlow={0.7}
+          className="hud-panel p-6"
+        >
           <div className="flex items-center justify-between">
-            <span className="hud-label">Heart Rate</span>
+            <span className="hud-label">
+              <Label text="Heart Rate" />
+            </span>
             <span className="hud-label">{reading.bpm !== null ? TREND_LABEL[trend] : "NO DATA"}</span>
           </div>
           <div className="mt-2 flex items-end gap-3">
@@ -709,12 +762,16 @@ export function PulseScanner() {
               data-testid="bpm"
               className="font-display text-7xl leading-none font-black text-foreground text-glow tabular-nums sm:text-8xl"
             >
-              {reading.bpm ?? "--"}
+              {reading.bpm !== null ? (
+                <CountUp to={reading.bpm} duration={0.7} trigger="load" easing="expo" />
+              ) : (
+                "--"
+              )}
             </span>
             <span className="mb-2 font-mono text-lg tracking-widest text-muted-foreground">BPM</span>
           </div>
-          <canvas ref={waveRef} className="mt-4 h-20 w-full border-y border-border bg-background/60" />
-          <div className="mt-4 grid grid-cols-3 gap-2 font-mono">
+          <canvas ref={waveRef} className="mt-5 h-20 w-full border-y border-border bg-background/60" />
+          <div className="mt-5 grid grid-cols-3 gap-2.5 font-mono">
             {(
               [
                 ["MIN", stats?.min],
@@ -723,16 +780,16 @@ export function PulseScanner() {
               ] as const
             ).map(([label, value]) => (
               <div key={label} className="border border-border bg-background/50 px-3 py-2">
-                <div className="hud-label">{label}</div>
+                <div className="hud-label text-gold/80">{label}</div>
                 <div className="text-xl text-foreground tabular-nums">{value ?? "--"}</div>
               </div>
             ))}
           </div>
-          <div className="mt-4">
+          <div className="mt-5">
             <div className="flex items-center justify-between">
               <span className="hud-label flex items-center gap-1.5">
                 <Activity className="size-3.5" aria-hidden />
-                Signal
+                <Label text="Signal" />
               </span>
               <span className="font-mono text-xs text-muted-foreground tabular-nums">{qualityPct}%</span>
             </div>
@@ -750,15 +807,22 @@ export function PulseScanner() {
               </p>
             )}
           </div>
-        </section>
+        </SpotlightCard>
 
-        <section
-          className={cn("hud-panel border-l-4 p-5", state ? TONE_BORDER[state.tone] : "border-border")}
+        <SpotlightCard
+          role="region"
           aria-label="状態の解析"
           aria-live="polite"
+          spotlightColor="var(--hud)"
+          intensity={0.12}
+          spotlightSize={280}
+          borderGlow={0.7}
+          className={cn("hud-panel border-l-4 p-6", state ? TONE_BORDER[state.tone] : "border-border")}
         >
           <div className="flex items-center justify-between">
-            <span className="hud-label">Condition</span>
+            <span className="hud-label">
+              <Label text="Condition" />
+            </span>
             <span className={cn("font-mono text-xs tracking-[0.2em]", state ? TONE_TEXT[state.tone] : "text-muted-foreground")}>
               {state?.code ?? "AWAITING DATA"}
             </span>
@@ -767,13 +831,21 @@ export function PulseScanner() {
             data-testid="condition"
             className={cn("mt-2 text-2xl font-bold text-glow", state ? TONE_TEXT[state.tone] : "text-muted-foreground")}
           >
-            {state?.title ?? "解析待ち"}
+            <DecryptedText
+              key={state?.code ?? "none"}
+              text={state?.title ?? "解析待ち"}
+              animateOn="view"
+              sequential
+              speed={55}
+              characters={KANA}
+            />
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-foreground/90">
             {state?.description ?? "脈拍を捕捉すると、その数値からいまの状態を読み取って表示します。"}
           </p>
           {state && <p className="mt-2 text-sm leading-relaxed text-muted-foreground">▸ {state.advice}</p>}
 
+          <div className="gold-rule mt-5" aria-hidden />
           <div className="mt-5">
             <div className="relative h-2 bg-linear-to-r from-hud via-lock via-35% to-pulse">
               {marker !== null && (
@@ -793,7 +865,7 @@ export function PulseScanner() {
               <span>160</span>
             </div>
           </div>
-        </section>
+        </SpotlightCard>
       </div>
     </div>
   );
